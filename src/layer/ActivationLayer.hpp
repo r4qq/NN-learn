@@ -40,7 +40,7 @@ namespace NN::Layers
                 return _cachedOutput;
             }
 
-            Tensor::Tensor<T> backward(const Tensor::Tensor<T>& outputGradient, T learningRate) override
+            Tensor::Tensor<T> backward(const Tensor::Tensor<T>& outputGradient, T learningRate [[maybe_unused]]) override
             {
                 if (_cachedInputGrad.shape() != outputGradient.shape()) [[unlikely]]
                 {
